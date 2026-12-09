@@ -11,6 +11,18 @@ export type Project = {
   featured?: boolean;
 };
 
+export type ContactItem = {
+  label: string;
+  value: string;
+  href?: string;
+  copy?: string;
+  external?: boolean;
+};
+
+const email = 'cpt110412@163.com';
+const github = 'https://github.com/chenpintao';
+const blog = 'https://tblog.cpt110412.dpdns.org';
+
 export const site = {
   name: 'Jasper Tate',
   handle: '苹果吃陶陶',
@@ -21,7 +33,13 @@ export const site = {
   description: 'Jasper Tate（苹果吃陶陶）的个人主页。',
   url: 'https://jasper.pages.dev',
   version: '0.1.0',
-  email: 'cpt110412@163.com',
+  email,
+  motion: { cinematic: true, duration: 18, intensity: 0.65 },
+  contacts: [
+    { label: 'Email', value: email, href: `mailto:${email}`, copy: email },
+    { label: 'GitHub', value: 'GitHub', href: github, external: true },
+    { label: 'Blog', value: 'Blog', href: blog, external: true },
+  ] as ContactItem[],
   status: '',
   role: '',
   headline: ['JASPER', 'TATE'],
@@ -86,15 +104,13 @@ export const site = {
     { name: '工具', code: 'SYS', items: ['SQLite', 'Git', 'Linux', 'Cloudflare'] },
   ],
   links: {
-    github: 'https://github.com/chenpintao',
-    blog: 'https://tblog.cpt110412.dpdns.org',
-    rss: 'https://tblog.cpt110412.dpdns.org/rss.xml',
+    github,
+    blog,
   },
   nav: [
     { label: '关于', href: '#about', index: '01' },
     { label: '项目', href: '#work', index: '02' },
-    { label: '栈', href: '#stack', index: '03' },
-    { label: '联系', href: '#contact', index: '04' },
+    { label: '联系', href: '#contact', index: '03' },
   ],
 };
 

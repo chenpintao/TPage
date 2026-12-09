@@ -12,8 +12,7 @@
 2. **Marquee**：技术和兴趣关键词滚动条。
 3. **About**：周国平引言，以及可选的简介、近况、兴趣和数据卡片。
 4. **Work**：TSongsSXZ 主卡，Rin1 和 Wind Daily Quote 两张项目卡，以及 GitHub 入口。封面是示意图，不是产品截图。
-5. **Toolkit**：语言、Web、工具标签，不展示虚构的熟练度百分比。
-6. **Contact / Footer**：邮箱、复制按钮、GitHub、博客和 RSS 链接；版权和返回顶部。
+5. **Contact / Footer**：可配置的联系方式和复制按钮；版权和返回顶部。
 
 页面顺序在 `src/pages/index.astro` 中维护；404 页面位于 `src/pages/404.astro`。
 

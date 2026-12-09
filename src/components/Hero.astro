@@ -4,6 +4,11 @@ import DigitalCore from './DigitalCore.astro';
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
+  {site.motion.cinematic && <div class="cinematic" aria-hidden="true" style={`--cinema-duration:${site.motion.duration}s;--cinema-intensity:${site.motion.intensity}`}>
+    <div class="cinematic-light cinematic-light-a"></div><div class="cinematic-light cinematic-light-b"></div>
+    <div class="cinematic-orbit cinematic-orbit-a"></div><div class="cinematic-orbit cinematic-orbit-b"></div>
+    <div class="cinematic-scan"></div>
+  </div>}
   <div class="container hero-grid">
     <div class="hero-copy">
       {(site.status || site.role) && <div class="hero-eyebrow">

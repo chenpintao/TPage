@@ -686,6 +686,8 @@ ol {
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   align-items: center;
@@ -739,7 +741,7 @@ ol {
 .hero-headline {
   margin-bottom: 26px;
   font-family: var(--font-display);
-  font-size: clamp(58px, 9.4vw, 132px);
+  font-size: clamp(62px, 9.8vw, 142px);
   font-weight: 600;
   line-height: 0.84;
   letter-spacing: -0.055em;
@@ -757,8 +759,8 @@ ol {
 
 .hero-headline .outline {
   color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
-  text-stroke: 1px var(--line-strong);
+  -webkit-text-stroke: 1.5px var(--muted);
+  text-stroke: 1.5px var(--muted);
   transition: color 0.5s var(--ease), -webkit-text-stroke-color 0.5s var(--ease);
 }
 
@@ -788,8 +790,8 @@ ol {
 }
 
 .hero-cn strong {
-  font-size: clamp(18px, 2.2vw, 24px);
-  font-weight: 500;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -1155,8 +1157,8 @@ ol {
 
 .section-title {
   margin-top: 14px;
-  font-size: clamp(32px, 4.4vw, 58px);
-  font-weight: 500;
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.035em;
 }
@@ -2953,7 +2955,7 @@ ol {
   }
 
   .hero-headline {
-    font-size: clamp(52px, 15vw, 76px);
+    font-size: clamp(48px, 15vw, 84px);
   }
 
   .hero-actions {
@@ -3070,6 +3072,26 @@ ol {
   }
 }
 
+/* Layered motion gives the hero a cinematic backdrop without a video download. */
+.cinematic { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: var(--cinema-intensity); }
+.cinematic-light { position: absolute; width: 65%; aspect-ratio: 1; border-radius: 50%; filter: blur(45px); mix-blend-mode: screen; animation: cinema-drift var(--cinema-duration) ease-in-out infinite alternate; }
+.cinematic-light-a { left: -20%; top: -30%; background: radial-gradient(circle, rgba(var(--accent-rgb), .30), transparent 65%); }
+.cinematic-light-b { right: -20%; bottom: -40%; background: radial-gradient(circle, rgba(var(--accent-2-rgb), .32), transparent 65%); animation-direction: alternate-reverse; }
+.cinematic-orbit { position: absolute; width: min(80vw, 1000px); aspect-ratio: 1; border: 1px solid rgba(var(--accent-rgb), .18); border-radius: 40%; right: -15%; top: -30%; animation: cinema-spin calc(var(--cinema-duration) * 2) linear infinite; }
+.cinematic-orbit-b { inset: auto auto -60% -25%; border-color: rgba(var(--accent-2-rgb), .18); animation-direction: reverse; }
+.cinematic-scan { position: absolute; inset: 0; background: linear-gradient(transparent 48%, rgba(var(--accent-rgb), .10) 50%, transparent 52%); background-size: 100% 35%; animation: cinema-scan var(--cinema-duration) linear infinite; }
+@keyframes cinema-drift { to { transform: translate(22%, 18%) scale(1.25); } }
+@keyframes cinema-spin { to { transform: rotate(360deg); } }
+@keyframes cinema-scan { to { background-position: 0 100vh; } }
+
+.contact-items { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-top: clamp(36px, 6vw, 64px); }
+.contact-item { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); transition: border-color .3s, transform .3s; }
+.contact-item:hover { border-color: rgba(var(--accent-rgb), .5); transform: translateY(-3px); }
+.contact-item-label { display: block; margin-bottom: 12px; color: var(--muted); font: 12px var(--font-mono); }
+.contact-item-value { display: block; overflow-wrap: anywhere; font-size: clamp(17px, 1.6vw, 22px); font-weight: 600; }
+a.contact-item-value:hover { color: var(--accent); }
+.contact-item .copy-button { font-size: 11px; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3091,6 +3113,8 @@ ol {
   .cursor-glow {
     display: none;
   }
+
+  .cinematic * { animation: none !important; }
 
   .marquee-track {
     animation: none;

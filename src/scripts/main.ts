@@ -37,8 +37,8 @@ function toast(message: string) {
   toastTimer = window.setTimeout(() => el.classList.remove('is-visible'), 2500);
 }
 async function copy(text: string) {
-  try { await navigator.clipboard.writeText(text); toast('邮箱已复制'); }
-  catch { toast('复制失败，请手动复制邮箱'); }
+  try { await navigator.clipboard.writeText(text); toast('已复制'); }
+  catch { toast('复制失败，请手动复制'); }
 }
 all<HTMLElement>('[data-copy]').forEach(button => button.addEventListener('click', () => void copy(button.dataset.copy || '')));
 
@@ -79,7 +79,7 @@ const commands: Command[] = [
   ...all<HTMLAnchorElement>('.nav-links a').map(link => ({ label: `跳转：${link.textContent?.trim() || ''}`, hint: '页面', run: () => { location.href = link.getAttribute('href') || '#top'; } })),
   ...all<HTMLAnchorElement>('a[data-command]').map(link => ({ label: link.textContent?.trim() || '', hint: '外部链接', run: () => { window.open(link.href, '_blank', 'noopener,noreferrer'); } })),
   { label: '切换明暗主题', hint: '操作', run: toggleTheme },
-  { label: '复制邮箱', hint: '操作', run: () => { const value = $<HTMLElement>('[data-copy]')?.dataset.copy; if (value) void copy(value); } },
+  ...all<HTMLElement>('[data-copy]').map(button => ({ label: `复制：${button.dataset.copyLabel || ''}`, hint: '操作', run: () => { if (button.dataset.copy) void copy(button.dataset.copy); } })),
 ];
 let filtered = commands;
 let selected = 0;
