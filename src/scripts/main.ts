@@ -60,7 +60,7 @@ window.addEventListener('scroll', updateScroll, { passive: true });
 updateScroll();
 
 function clock() {
-  const time = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
+  const time = new Intl.DateTimeFormat(root.lang || undefined, { timeZone: root.dataset.timezone || undefined, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
   all('[data-clock]').forEach(el => el.textContent = time);
 }
 clock(); setInterval(clock, 1000);

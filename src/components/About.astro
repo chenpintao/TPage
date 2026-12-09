@@ -5,48 +5,46 @@ import { site } from '../data/site';
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="container">
     <div class="section-head reveal" data-reveal>
-      <div class="section-index">01 / ABOUT</div>
+      <div class="section-index">{site.labels.aboutIndex}</div>
       <div>
-        <p class="eyebrow">ABOUT / 关于</p>
-        <h2 class="section-title" id="about-title">少写一点，<br /><em>多做一点。</em></h2>
+        <p class="eyebrow">{site.labels.aboutEyebrow}</p>
+        <h2 class="section-title" id="about-title">{site.labels.aboutTitle}</h2>
       </div>
-      <p class="section-lead">自我介绍控制在几句话以内。剩下的，交给项目和代码。</p>
     </div>
 
     <div class="bento">
-      <article class="card card-intro" data-reveal data-spotlight>
-        <div class="card-label"><span>PROFILE</span><span class="num">01</span></div>
+      {(site.intro.length > 0 || site.motto) && <article class="card card-intro" data-reveal data-spotlight>
+        <div class="card-label"><span>{site.labels.profile}</span><span class="num">01</span></div>
         <div>
           {site.intro.map((paragraph) => <p class="intro-text">{paragraph}</p>)}
         </div>
         <div class="intro-sign">
           <span class="motto">{site.motto}</span>
-          <span class="loc">CN / UTC+8<br />EST. 2026</span>
         </div>
-      </article>
+      </article>}
 
-      <article class="card card-now" data-reveal data-delay="80" data-spotlight>
-        <div class="card-label"><span>NOW</span><span class="num">02</span></div>
+      {site.now.length > 0 && <article class="card card-now" data-reveal data-delay="80" data-spotlight>
+        <div class="card-label"><span>{site.labels.now}</span><span class="num">02</span></div>
         <ul class="now-list">
           {site.now.map((item) => <li>{item}</li>)}
         </ul>
-      </article>
+      </article>}
 
-      <article class="card card-traits" data-reveal data-delay="140" data-spotlight>
-        <div class="card-label"><span>INTERESTS</span><span class="num">03</span></div>
+      {site.interests.length > 0 && <article class="card card-traits" data-reveal data-delay="140" data-spotlight>
+        <div class="card-label"><span>{site.labels.interests}</span><span class="num">03</span></div>
         <div class="tags">
           {site.interests.map((item) => <span class="tag">{item}</span>)}
         </div>
-      </article>
+      </article>}
 
       <article class="card card-quote" data-reveal data-delay="80" data-spotlight>
-        <div class="card-label"><span>QUOTE</span><span class="num">04</span></div>
+        <div class="card-label"><span>{site.labels.quote}</span><span class="num">04</span></div>
         <blockquote class="quote-text">{site.quote.text}</blockquote>
         <cite class="quote-author">—— {site.quote.author}</cite>
       </article>
 
-      <article class="card card-stats" data-reveal data-delay="140" data-spotlight>
-        <div class="card-label"><span>NUMBERS</span><span class="num">05</span></div>
+      {site.stats.length > 0 && <article class="card card-stats" data-reveal data-delay="140" data-spotlight>
+        <div class="card-label"><span>{site.labels.stats}</span><span class="num">05</span></div>
         <div class="stats-row">
           {site.stats.map((stat) => (
             <div class="stat">
@@ -55,7 +53,7 @@ import { site } from '../data/site';
             </div>
           ))}
         </div>
-      </article>
+      </article>}
     </div>
   </div>
 </section>

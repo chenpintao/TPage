@@ -1410,8 +1410,10 @@ ol {
 }
 
 .card-quote {
-  grid-column: span 7;
+  grid-column: 1 / -1;
 }
+
+.stack-wrap-simple { grid-template-columns: 1fr; }
 
 .quote-text {
   max-width: 42ch;

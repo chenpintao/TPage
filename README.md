@@ -1,6 +1,6 @@
 # Jasper Tate · 个人主页
 
-基于 Astro 的静态个人主页，计划部署到 Cloudflare Pages。设计说明见 [DESIGN.md](./DESIGN.md)，剩余工作见 [TODO.md](./TODO.md)。当前项目仍在开发中，尚未完成构建和浏览器验收。
+基于 Astro 的静态个人主页，面向 Cloudflare Pages。设计说明见 [DESIGN.md](./DESIGN.md)，剩余工作见 [TODO.md](./TODO.md)。
 
 ## 本地开发
 
@@ -17,10 +17,10 @@ npm run preview
 
 ## 内容维护
 
-- 编辑 `src/data/site.ts` 更新个人资料、引言、项目、技术栈和链接。
+- 编辑 `src/data/site.ts` 更新个人资料、引言、区块标题、项目、技术栈、链接和时区；可选内容留空时不显示。
 - 页面顺序：`src/pages/index.astro`；各区块：`src/components/`。
 - 主题、排版及响应式样式：`src/styles/global.css`；交互：`src/scripts/main.ts`。
-- 项目卡片示意图及「更多仓库」文字目前写在 `src/components/Work.astro`；修改对应内容时请一并更新。统计数字也需要手工更新。
+- 项目示意图结构在 `src/components/Work.astro`；统计数字需手工更新。
 - 修改正式域名时，同时调整 `astro.config.mjs` 的 `site` 与 `src/data/site.ts` 的 `url`，并检查分享图和 canonical 地址。
 
 ## Cloudflare Pages 部署
@@ -29,4 +29,4 @@ npm run preview
 
 也可在完成 Cloudflare 登录、确认项目名称后使用 `npm run deploy`；该脚本当前指定项目名 `jasper-home`，必要时先修改 `package.json`。不要在未确认账号、项目名和域名前执行部署。
 
-上线前应先补齐 `public/` 下所引用的字体、favicon、`og.png` 和 `apple-touch-icon.png`，完成构建及桌面、移动端验收。Cloudflare 的 `_headers` 等配置目前尚未添加。
+字体、图标、分享图及 Cloudflare `_headers` 位于 `public/`。上线前替换占位域名并完成浏览器验收。

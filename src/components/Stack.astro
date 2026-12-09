@@ -5,22 +5,14 @@ import { site } from '../data/site';
 <section class="section" id="stack" aria-labelledby="stack-title">
   <div class="container">
     <div class="section-head reveal" data-reveal>
-      <div class="section-index">03 / TOOLKIT</div>
+      <div class="section-index">{site.labels.stackIndex}</div>
       <div>
-        <p class="eyebrow">TOOLKIT / 栈</p>
-        <h2 class="section-title" id="stack-title">趁手的<br /><em>工具。</em></h2>
+        <p class="eyebrow">{site.labels.stackEyebrow}</p>
+        <h2 class="section-title" id="stack-title">{site.labels.stackTitle}</h2>
       </div>
-      <p class="section-lead">不列熟练度，只列真正用过、还会继续用的。</p>
     </div>
 
-    <div class="stack-wrap">
-      <aside class="stack-intro reveal" data-reveal>
-        <p>写 C++ 做算法题，用 TypeScript 和 Astro 做 Web，偶尔写点 Python 脚本偷懒。</p>
-        <div class="stack-note">目前重点 <span>算法 / Web</span></div>
-        <div class="stack-note">时区 <span>Asia/Shanghai</span></div>
-        <div class="stack-note">编辑器 <span>VS Code / Neovim</span></div>
-      </aside>
-
+    <div class="stack-wrap stack-wrap-simple">
       <div class="stack-groups reveal" data-reveal data-delay="100">
         {site.stack.map((group) => (
           <div class="stack-group">

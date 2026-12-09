@@ -8,7 +8,6 @@ import { site } from '../data/site';
       <span class="logo-mark" aria-hidden="true">{site.initials}</span>
       <span class="brand-text">
         <span class="brand-name">{site.name}</span>
-        <span class="brand-sub">PERSONAL WORKSPACE</span>
       </span>
     </a>
 
@@ -57,6 +56,6 @@ import { site } from '../data/site';
   </nav>
   <div class="mobile-menu-footer">
     <div>{site.email}</div>
-    <div style="margin-top:6px">CN / UTC+8 · BUILD {site.version}</div>
+    <div style="margin-top:6px">{site.labels.build} {site.version}</div>
   </div>
 </div>

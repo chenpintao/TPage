@@ -6,11 +6,11 @@ import DigitalCore from './DigitalCore.astro';
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <div class="hero-eyebrow">
+      {(site.status || site.role) && <div class="hero-eyebrow">
         <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>{site.status}</span>
         <span aria-hidden="true">//</span>
         <span>{site.role}</span>
-      </div>
+      </div>}
 
       <h1 class="hero-headline" id="hero-title">
         <span class="line">{site.headline[0]}</span>
@@ -19,28 +19,25 @@ import DigitalCore from './DigitalCore.astro';
 
       <div class="hero-cn">
         <strong>{site.chineseName}</strong>
-        <span class="divider" aria-hidden="true"></span>
-        <span>{site.motto}</span>
+        {site.motto && <><span class="divider" aria-hidden="true"></span><span>{site.motto}</span></>}
       </div>
 
-      <p class="hero-tagline">{site.tagline}</p>
+      {site.tagline && <p class="hero-tagline">{site.tagline}</p>}
 
       <div class="hero-actions">
         <a class="btn btn-primary" href="#work" data-magnetic>
-          查看项目
+          {site.labels.heroWork}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         </a>
-        <a class="btn btn-ghost" href="#contact" data-magnetic>联系我</a>
+        <a class="btn btn-ghost" href="#contact" data-magnetic>{site.labels.heroContact}</a>
       </div>
 
       <div class="hero-meta">
-        <span class="meta-item">BASED IN CN / UTC+8</span>
+        <span class="meta-item">{site.labels.localTime} <span class="clock" data-clock>--:--:--</span></span>
         <span class="sep" aria-hidden="true"></span>
-        <span class="meta-item">LOCAL <span class="clock" data-clock>--:--:--</span></span>
-        <span class="sep" aria-hidden="true"></span>
-        <span class="meta-item">BUILD {site.version}</span>
+        <span class="meta-item">{site.labels.build} {site.version}</span>
       </div>
     </div>
 

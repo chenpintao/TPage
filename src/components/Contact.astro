@@ -6,14 +6,14 @@ import { site } from '../data/site';
   <div class="container">
     <div class="contact-inner" data-reveal data-spotlight>
       <div class="contact-top">
-        <p class="eyebrow">CONTACT / 联系</p>
-        <span class="contact-availability">
+        <p class="eyebrow">{site.labels.contactEyebrow}</p>
+        {site.status && <span class="contact-availability">
           <span class="status-dot" aria-hidden="true"></span>
           {site.status}
-        </span>
+        </span>}
       </div>
 
-      <h2 class="contact-title" id="contact-title">有想法，<br /><span class="outline">就聊聊。</span></h2>
+      <h2 class="contact-title" id="contact-title">{site.labels.contactTitle}</h2>
 
       <div class="contact-bottom">
         <div>
@@ -24,12 +24,12 @@ import { site } from '../data/site';
             </svg>
             <span>{site.email}</span>
           </a>
-          <button class="copy-button" type="button" data-copy={site.email} aria-label="复制邮箱地址">
+          <button class="copy-button" type="button" data-copy={site.email} aria-label={site.labels.copyEmail}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <rect x="8" y="8" width="12" height="12" rx="2"></rect>
               <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" stroke-linecap="round"></path>
             </svg>
-            COPY
+            {site.labels.copy}
           </button>
         </div>
 
