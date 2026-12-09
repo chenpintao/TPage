@@ -11,7 +11,7 @@ const others = projects.filter((project) => project !== featured);
       <div class="section-index">{site.labels.workIndex}</div>
       <div><p class="eyebrow">{site.labels.workEyebrow}</p><h2 class="section-title" id="work-title">{site.labels.workTitle}</h2></div>
     </div>
-    {featured && <article class="project-feature" data-reveal>
+    {featured && <article class="project-feature" data-reveal tabindex="0">
       <div class="project-feature-copy">
         <div>
           <div class="project-feature-top"><span class="featured-badge">{site.labels.featured}</span>{featured.year && <span>{featured.year}</span>}<span>01 / {String(projects.length).padStart(2, '0')}</span></div>
@@ -19,20 +19,52 @@ const others = projects.filter((project) => project !== featured);
           {featured.description && <p>{featured.description}</p>}
           {featured.highlights?.length && <ul class="project-highlights">{featured.highlights.map((item) => <li>{item}</li>)}</ul>}
         </div>
-        <div class="project-feature-bottom">
-          <div class="tags">{featured.stack.map((item) => <span class="tag">{item}</span>)}</div>
-          {featured.links.repo && <a class="project-link" href={featured.links.repo} target="_blank" rel="noopener noreferrer">{site.labels.viewSource} ↗</a>}
+          <div class="project-feature-bottom">
+            <div class="tags">{featured.stack.map((item) => <span class="tag">{item}</span>)}</div>
+            {featured.links.demo && <a class="project-link" href={featured.links.demo} target="_blank" rel="noopener noreferrer">{site.labels.viewDemo} ↗</a>}
+            {featured.links.repo && <a class="project-link" href={featured.links.repo} target="_blank" rel="noopener noreferrer">{site.labels.viewSource} ↗</a>}
+          </div>
+        </div>
+      <div class:list={['project-cover', `project-cover--${featured.cover}`]}>
+        {featured.image ? <img class="project-cover-image" src={featured.image} alt={featured.imageAlt ?? ''} /> : <div class="project-preview-art" aria-hidden="true">
+          {featured.cover === 'song' && <div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i><span>{featured.title}</span></div><div class="mock-song"><div class="mock-song-head"><span>NOW PLAYING</span><b>LIVE</b></div><div class="eq">{[38,62,48,82,55,94,44,72,36,88,58,76,42,96,64,50,84,46,68,90,40,74,56,86,48,66,92,52].map((height) => <i style={`height:${height}%`}></i>)}</div><div class="mock-row active"><span class="idx">01</span><span class="name">校园点歌台</span><span class="grade">PLAY</span></div><div class="mock-row"><span class="idx">02</span><span class="name">REQUEST QUEUE</span><span class="grade">WAIT</span></div></div></div>}
+          {featured.cover === 'blog' && <div class="mock-code"><div class="ln"><span class="no">01</span><span><b class="kw">const</b> <b class="fn">project</b> = <b class="str">'{featured.slug}'</b>;</span></div><div class="ln"><span class="no">02</span><span><b class="kw">return</b> project.preview;</span></div><div class="ln"><span class="no">03</span><span><b class="fn">render</b>(project);</span></div></div>}
+          {featured.cover === 'quote' && <div class="mock-quote"><p>{featured.title}</p><span>{featured.subtitle || featured.slug}</span></div>}
+          {featured.cover === 'more' && <div class="mock-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>}
+        </div>}
+        <div class="project-hover-detail">
+          <span class="project-preview-label">{site.labels.projectPreview}</span>
+          <strong>{featured.subtitle || featured.title}</strong>
+          <span class="project-detail-slug">/{featured.slug}</span>
+          {featured.description && <p>{featured.description}</p>}
+          <div class="project-detail-tags">{featured.stack.map((item) => <span>{item}</span>)}</div>
+          {featured.highlights?.length && <ul>{featured.highlights.map((item) => <li>{item}</li>)}</ul>}
         </div>
       </div>
-      <div class="project-cover" aria-hidden="true"><div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i><span>{featured.title}</span></div><div class="mock-song"><div class="eq">{[38,62,48,82,55,94,44,72,36,88,58,76,42,96,64,50,84,46,68,90,40,74,56,86,48,66,92,52].map((height) => <i style={`height:${height}%`}></i>)}</div></div></div></div>
     </article>}
     <div class="project-grid">
-      {others.map((project, index) => <article class="project-card" data-reveal data-delay={String(index * 80)} data-spotlight>
-        <div class="project-card-cover" aria-hidden="true"><div class="mock-quote"><p>{project.title}</p></div></div>
+      {others.map((project, index) => <article class="project-card" data-reveal data-delay={String(index * 80)} data-spotlight tabindex="0">
+        <div class:list={['project-card-cover', `project-card-cover--${project.cover}`]}>
+          {project.image ? <img class="project-cover-image" src={project.image} alt={project.imageAlt ?? ''} /> : <div class="project-preview-art" aria-hidden="true">
+            {project.cover === 'song' && <div class="mock-mini-player"><span class="mock-play">▶</span><div><b>{project.title}</b><small>LIVE QUEUE</small></div><div class="mini-eq">{[48,76,56,88,62,94,42,70].map((height) => <i style={`height:${height}%`}></i>)}</div></div>}
+            {project.cover === 'blog' && <div class="mock-code"><div class="ln"><span class="no">01</span><span><b class="kw">export</b> <b class="kw">default</b> <b class="fn">page</b></span></div><div class="ln"><span class="no">02</span><span><b class="kw">const</b> route = <b class="str">'/{project.slug}'</b></span></div><div class="ln"><span class="no">03</span><span><b class="fn">render</b>(route);</span></div><div class="ln"><span class="no">04</span><span class="code-dim">// deploy: edge</span></div></div>}
+            {project.cover === 'quote' && <div class="mock-quote"><p>{project.title}</p><span>{project.subtitle || project.slug}</span></div>}
+            {project.cover === 'more' && <div class="mock-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>}
+          </div>}
+          <div class="project-hover-detail project-hover-detail--card">
+            <span class="project-preview-label">{site.labels.projectPreview}</span>
+            <strong>{project.subtitle || project.title}</strong>
+            <span class="project-detail-slug">/{project.slug}</span>
+            {project.description && <p>{project.description}</p>}
+            <div class="project-detail-tags">{project.stack.map((item) => <span>{item}</span>)}</div>
+            {project.highlights?.length && <ul>{project.highlights.map((item) => <li>{item}</li>)}</ul>}
+          </div>
+        </div>
         <div class="project-card-body">
           <div>{project.subtitle && <span class="sub">{project.subtitle}</span>}<h4>{project.title}</h4></div>
           {project.description && <p>{project.description}</p>}
           <div class="project-card-foot"><div class="stack-inline">{project.stack.map((item) => <span>{item}</span>)}</div>
+            {project.links.demo && <a class="arrow" href={project.links.demo} target="_blank" rel="noopener noreferrer" aria-label={`${site.labels.viewDemo}: ${project.title}`}>▶</a>}
             {project.links.repo && <a class="arrow" href={project.links.repo} target="_blank" rel="noopener noreferrer" aria-label={`${site.labels.viewSource}: ${project.title}`}>↗</a>}
           </div>
         </div>

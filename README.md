@@ -23,7 +23,7 @@ npm run preview
 - `email` 和 `links` 同时用于结构化数据、页脚及仓库入口；修改联系方式时请一并检查这些配置。
 - 页面顺序：`src/pages/index.astro`；各区块：`src/components/`。
 - 主题、排版及响应式样式：`src/styles/global.css`；交互：`src/scripts/main.ts`。
-- 项目示意图结构在 `src/components/Work.astro`；统计数字需手工更新。
+- 项目预览结构在 `src/components/Work.astro`：`cover` 控制代码生成的动态预览（`song`、`blog`、`quote`、`more`），也可用可选的 `image` / `imageAlt` 配置替换为真实图片；项目卡片悬停时会显示详情，触屏设备会直接显示。
 - 修改正式域名时，同时调整 `astro.config.mjs` 的 `site` 与 `src/data/site.ts` 的 `url`，并检查分享图和 canonical 地址。
 
 ## Cloudflare Pages 部署

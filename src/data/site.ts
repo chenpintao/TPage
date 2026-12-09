@@ -7,6 +7,8 @@ export type Project = {
   highlights?: string[];
   year: string;
   cover: 'song' | 'blog' | 'quote' | 'more';
+  image?: string;
+  imageAlt?: string;
   links: { repo?: string; demo?: string };
   featured?: boolean;
 };
@@ -94,7 +96,7 @@ export const site = {
     aboutIndex: '01 / ABOUT', aboutEyebrow: 'ABOUT / 关于', aboutTitle: '关于',
     profile: 'PROFILE', now: 'NOW', interests: 'INTERESTS', quote: 'QUOTE', stats: 'NUMBERS',
     workIndex: '02 / WORK', workEyebrow: 'SELECTED WORK / 项目', workTitle: '项目',
-    featured: 'FEATURED', viewSource: 'VIEW SOURCE', allRepos: '全部仓库',
+    featured: 'FEATURED', projectPreview: 'PROJECT PREVIEW', viewSource: 'VIEW SOURCE', viewDemo: 'LIVE DEMO', allRepos: '全部仓库',
     stackIndex: '03 / TOOLKIT', stackEyebrow: 'TOOLKIT / 栈', stackTitle: '技术栈',
     contactEyebrow: 'CONTACT / 联系', contactTitle: '联系', copy: 'COPY', copyEmail: '复制邮箱地址',
   },
