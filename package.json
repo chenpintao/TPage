@@ -1,0 +1,19 @@
+{
+  "name": "jasper-tate-home",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal homepage of Jasper Tate — built with Astro, deployed on Cloudflare Pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=jasper-home"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

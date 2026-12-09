@@ -1,0 +1,365 @@
+---
+import { site } from '../data/site';
+---
+
+<div class="core-wrap" data-core aria-hidden="true">
+  <div class="core-frame"></div>
+  <span class="core-corner c1"></span>
+  <span class="core-corner c2"></span>
+  <span class="core-corner c3"></span>
+  <span class="core-corner c4"></span>
+  <canvas class="core-canvas" data-core-canvas></canvas>
+
+  <div class="core-hud">
+    <span class="hud tl"><span class="dot"></span>CORE // ORBIT</span>
+    <span class="hud tr">v{site.version}</span>
+    <span class="hud bl"><span class="dot ok"></span>LIVE · <span data-core-count>00</span> NODES</span>
+    <span class="hud br">31.2°N / 121.4°E</span>
+  </div>
+</div>
+
+<script>
+  const TAU = Math.PI * 2;
+
+  type Rgb = [number, number, number];
+
+  function hexToRgb(value: string, fallback: Rgb): Rgb {
+    const match = value.trim().match(/^#?([\da-f]{6})$/i);
+    if (!match) return fallback;
+    const n = parseInt(match[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function rgba(c: Rgb, a: number) {
+    return `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+  }
+
+  const wrap = document.querySelector<HTMLElement>('[data-core]');
+  const canvas = wrap?.querySelector<HTMLCanvasElement>('[data-core-canvas]');
+
+  if (wrap && canvas) {
+    const ctx = canvas.getContext('2d');
+    const countEl = wrap.querySelector<HTMLElement>('[data-core-count]');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(pointer: fine)');
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let frame = 0;
+    let visible = true;
+    let reduced = motionQuery.matches;
+    let colors = { accent: [110, 231, 242] as Rgb, accent2: [167, 139, 250] as Rgb, text: [233, 238, 247] as Rgb };
+
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+
+    const orbits = [
+      { rx: 0.335, ry: 0.125, rot: -0.22, speed: 0.9 },
+      { rx: 0.5, ry: 0.195, rot: 0.3, speed: -0.65 },
+      { rx: 0.665, ry: 0.265, rot: -0.36, speed: 0.42 },
+    ];
+
+    type Particle = {
+      orbit: number;
+      angle: number;
+      speed: number;
+      size: number;
+      phase: number;
+      alpha: number;
+      second: boolean;
+    };
+
+    const particles: Particle[] = [];
+
+    function readColors() {
+      const style = getComputedStyle(document.documentElement);
+      colors = {
+        accent: hexToRgb(style.getPropertyValue('--accent'), [110, 231, 242]),
+        accent2: hexToRgb(style.getPropertyValue('--accent-2'), [167, 139, 250]),
+        text: hexToRgb(style.getPropertyValue('--text'), [233, 238, 247]),
+      };
+    }
+
+    function buildParticles() {
+      particles.length = 0;
+      const total = width < 360 ? 34 : width < 460 ? 42 : 52;
+      for (let i = 0; i < total; i += 1) {
+        const orbit = i % 3;
+        const ring = orbits[orbit];
+        particles.push({
+          orbit,
+          angle: Math.random() * TAU,
+          speed: (0.35 + Math.random() * 0.9) * ring.speed,
+          size: 0.7 + Math.random() * 1.9 + (orbit === 2 ? 0.3 : 0),
+          phase: Math.random() * TAU,
+          alpha: 0.3 + Math.random() * 0.55,
+          second: Math.random() > 0.72,
+        });
+      }
+      if (countEl) countEl.textContent = String(total).padStart(2, '0');
+    }
+
+    function resize() {
+      const rect = wrap.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!particles.length) buildParticles();
+    }
+
+    function orbitPoint(orbitIndex: number, angle: number, time: number) {
+      const orbit = orbits[orbitIndex];
+      const cx = width / 2 + pointer.x * 11;
+      const cy = height / 2 + pointer.y * 9;
+      const rx = width * orbit.rx;
+      const ry = width * orbit.ry;
+      const rot = orbit.rot + Math.sin(time * 0.00013) * 0.045;
+      const x = Math.cos(angle) * rx;
+      const y = Math.sin(angle) * ry;
+      return {
+        x: cx + x * Math.cos(rot) - y * Math.sin(rot),
+        y: cy + x * Math.sin(rot) + y * Math.cos(rot),
+        cx,
+        cy,
+        rot,
+        rx,
+        ry,
+      };
+    }
+
+    function draw(time: number) {
+      if (!ctx || width === 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const centerX = width / 2 + pointer.x * 11;
+      const centerY = height / 2 + pointer.y * 9;
+      const radius = width * 0.5;
+
+      // Ambient halo
+      const halo = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius * 0.72);
+      halo.addColorStop(0, rgba(colors.accent, 0.08));
+      halo.addColorStop(0.45, rgba(colors.accent2, 0.035));
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius * 0.72, 0, TAU);
+      ctx.fill();
+
+      // Orbit rings
+      orbits.forEach((orbit, index) => {
+        const p = orbitPoint(index, 0, time);
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(p.cx, p.cy, p.rx, p.ry, p.rot, 0, TAU);
+        ctx.strokeStyle = index === 1 ? rgba(colors.accent2, 0.16) : rgba(colors.text, 0.07);
+        ctx.lineWidth = 1;
+        if (index === 1) ctx.setLineDash([2, 7]);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Particles
+      const points: { x: number; y: number; alpha: number; color: Rgb }[] = [];
+
+      particles.forEach((particle) => {
+        const angle = particle.angle + time * 0.00006 * particle.speed;
+        const p = orbitPoint(particle.orbit, angle, time);
+        const twinkle = 0.72 + Math.sin(time * 0.0016 + particle.phase) * 0.28;
+        const alpha = particle.alpha * twinkle;
+        const color = particle.second ? colors.accent2 : colors.accent;
+
+        points.push({ x: p.x, y: p.y, alpha, color });
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, particle.size, 0, TAU);
+        ctx.fillStyle = rgba(color, Math.min(alpha + 0.18, 1));
+        ctx.fill();
+
+        if (particle.size > 2) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, particle.size * 3.2, 0, TAU);
+          ctx.fillStyle = rgba(color, 0.05);
+          ctx.fill();
+        }
+      });
+
+      // Constellations
+      const threshold = width * 0.17;
+      ctx.lineWidth = 0.6;
+      for (let i = 0; i < points.length; i += 1) {
+        for (let j = i + 1; j < points.length; j += 1) {
+          const dx = points[i].x - points[j].x;
+          const dy = points[i].y - points[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < threshold) {
+            const alpha = (1 - dist / threshold) * 0.12;
+            ctx.strokeStyle = rgba(points[i].color, alpha);
+            ctx.beginPath();
+            ctx.moveTo(points[i].x, points[i].y);
+            ctx.lineTo(points[j].x, points[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Core
+      const pulse = 1 + Math.sin(time * 0.0011) * 0.035;
+      const coreRadius = width * 0.082 * pulse;
+
+      const coreGlow = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, coreRadius * 3.5);
+      coreGlow.addColorStop(0, rgba(colors.accent, 0.34));
+      coreGlow.addColorStop(0.45, rgba(colors.accent, 0.09));
+      coreGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, coreRadius * 3.5, 0, TAU);
+      ctx.fill();
+
+      const coreFill = ctx.createRadialGradient(
+        centerX - coreRadius * 0.3,
+        centerY - coreRadius * 0.35,
+        coreRadius * 0.1,
+        centerX,
+        centerY,
+        coreRadius,
+      );
+      coreFill.addColorStop(0, rgba(colors.text, 0.95));
+      coreFill.addColorStop(0.32, rgba(colors.accent, 0.9));
+      coreFill.addColorStop(1, rgba(colors.accent, 0.08));
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, coreRadius, 0, TAU);
+      ctx.fillStyle = coreFill;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, coreRadius * 0.4, 0, TAU);
+      ctx.fillStyle = rgba(colors.text, 0.95);
+      ctx.fill();
+
+      // Rotating arcs
+      for (let k = 0; k < 3; k += 1) {
+        const arcRadius = width * (0.145 + k * 0.033);
+        const start = time * (0.00035 + k * 0.00012) + k * 2.1;
+        const length = 0.45 + k * 0.18;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, arcRadius, start, start + length);
+        ctx.strokeStyle = rgba(k === 1 ? colors.accent2 : colors.accent, 0.5 - k * 0.1);
+        ctx.lineWidth = k === 0 ? 1.4 : 0.8;
+        ctx.stroke();
+      }
+
+      // Tick ring
+      const tickRadius = width * 0.225;
+      for (let i = 0; i < 60; i += 1) {
+        const angle = (i / 60) * TAU;
+        const major = i % 5 === 0;
+        const inner = tickRadius;
+        const outer = tickRadius + (major ? 6 : 3);
+        ctx.beginPath();
+        ctx.moveTo(centerX + Math.cos(angle) * inner, centerY + Math.sin(angle) * inner);
+        ctx.lineTo(centerX + Math.cos(angle) * outer, centerY + Math.sin(angle) * outer);
+        ctx.strokeStyle = major ? rgba(colors.accent, 0.3) : rgba(colors.text, 0.1);
+        ctx.lineWidth = major ? 1 : 0.6;
+        ctx.stroke();
+      }
+
+      // Crosshair
+      ctx.beginPath();
+      ctx.moveTo(centerX - width * 0.27, centerY);
+      ctx.lineTo(centerX - width * 0.25, centerY);
+      ctx.moveTo(centerX + width * 0.25, centerY);
+      ctx.lineTo(centerX + width * 0.27, centerY);
+      ctx.moveTo(centerX, centerY - height * 0.27);
+      ctx.lineTo(centerX, centerY - height * 0.25);
+      ctx.moveTo(centerX, centerY + height * 0.25);
+      ctx.lineTo(centerX, centerY + height * 0.27);
+      ctx.strokeStyle = rgba(colors.text, 0.16);
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+
+    let start = 0;
+
+    function loop(now: number) {
+      if (!start) start = now;
+      const time = now - start;
+
+      pointer.x += (pointer.tx - pointer.x) * 0.045;
+      pointer.y += (pointer.ty - pointer.y) * 0.045;
+
+      draw(time);
+      frame = requestAnimationFrame(loop);
+    }
+
+    function play() {
+      if (frame || reduced || !visible || document.hidden) return;
+      frame = requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      start = 0;
+    }
+
+    function staticFrame() {
+      pointer.x = 0;
+      pointer.y = 0;
+      draw(2400);
+    }
+
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        if (reduced || !finePointer.matches) return;
+        pointer.tx = (event.clientX / window.innerWidth - 0.5) * 2;
+        pointer.ty = (event.clientY / window.innerHeight - 0.5) * 2;
+      },
+      { passive: true },
+    );
+
+    motionQuery.addEventListener('change', (event) => {
+      reduced = event.matches;
+      if (reduced) {
+        stop();
+        staticFrame();
+      } else {
+        play();
+      }
+    });
+
+    new ResizeObserver(() => {
+      resize();
+      if (reduced) staticFrame();
+    }).observe(wrap);
+
+    new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+        if (visible) play();
+        else stop();
+      },
+      { threshold: 0 },
+    ).observe(wrap);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else play();
+    });
+
+    new MutationObserver(readColors).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
+    readColors();
+    resize();
+    if (reduced) staticFrame();
+    else play();
+  }
+</script>

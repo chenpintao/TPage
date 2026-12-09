@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-meta">
+      <span>© <span data-year>2026</span> {site.name}</span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>BUILT WITH <span class="accent">ASTRO</span></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>DEPLOYED ON CLOUDFLARE</span>
+    </div>
+
+    <div class="footer-meta">
+      <a href={site.links.github} target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+      <a href={site.links.blog} target="_blank" rel="noopener noreferrer">BLOG ↗</a>
+      <a class="to-top" href="#top">
+        回到顶部
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>

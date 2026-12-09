@@ -1,0 +1,123 @@
+---
+import { site } from '../data/site';
+const projects = site.projects;
+const featured = projects.find((project) => project.featured) ?? projects[0];
+const others = projects.filter((project) => project !== featured);
+---
+
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head reveal" data-reveal>
+      <div class="section-index">02 / WORK</div>
+      <div>
+        <p class="eyebrow">SELECTED WORK / 项目</p>
+        <h2 class="section-title" id="work-title">几个做过的<br /><em>东西。</em></h2>
+      </div>
+      <p class="section-lead">不追求数量。能跑、能用、还能继续维护，才放上来。</p>
+    </div>
+
+    <article class="project-feature" data-reveal>
+      <div class="project-feature-copy">
+        <div>
+          <div class="project-feature-top">
+            <span class="featured-badge">FEATURED</span>
+            <span>{featured.year}</span>
+            <span>01 / {String(projects.length).padStart(2, '0')}</span>
+          </div>
+          <h3>
+            {featured.title}
+            <span>{featured.subtitle}</span>
+          </h3>
+          <p>{featured.description}</p>
+          <ul class="project-highlights">
+            {featured.highlights?.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <div class="project-feature-bottom">
+          <div class="tags">
+            {featured.stack.map((item) => <span class="tag">{item}</span>)}
+          </div>
+          <a class="project-link" href={featured.links.repo} target="_blank" rel="noopener noreferrer">
+            VIEW SOURCE
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-cover" aria-hidden="true">
+        <div class="mock-window">
+          <div class="mock-bar"><i></i><i></i><i></i><span>TSongsSXZ / queue</span></div>
+          <div class="mock-song">
+            <div class="mock-song-head"><span>NOW PLAYING</span><b>SEED 7A3F</b></div>
+            <div class="eq">
+              {[38, 62, 48, 82, 55, 94, 44, 72, 36, 88, 58, 76, 42, 96, 64, 50, 84, 46, 68, 90, 40, 74, 56, 86, 48, 66, 92, 52].map((height) => (
+                <i style={`height:${height}%`}></i>
+              ))}
+            </div>
+            <div class="mock-row"><span class="idx">01</span><span class="name">大鱼</span><span class="grade">A</span></div>
+            <div class="mock-row active"><span class="idx">02</span><span class="name">起风了</span><span class="grade">PLAY</span></div>
+            <div class="mock-row"><span class="idx">03</span><span class="name">晴天</span><span class="grade">B</span></div>
+            <div class="mock-row"><span class="idx">04</span><span class="name">光亮</span><span class="grade">A</span></div>
+            <div class="mock-seed">rule=layered · candidates=24 · seed=7a3f9c</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="project-grid">
+      {others.map((project, index) => (
+        <article class="project-card" data-reveal data-delay={String(index * 80)} data-spotlight>
+          <div class="project-card-cover" aria-hidden="true">
+            {project.cover === 'blog' && (
+              <div class="mock-code">
+                <div class="ln"><span class="no">01</span><code><span class="kw">import</span> { '{' } <span class="fn">defineConfig</span> { '}' } <span class="kw">from</span> <span class="str">'astro'</span></code></div>
+                <div class="ln"><span class="no">02</span><code></code></div>
+                <div class="ln"><span class="no">03</span><code><span class="kw">export default</span> <span class="fn">defineConfig</span>({ '{' }</code></div>
+                <div class="ln"><span class="no">04</span><code>&nbsp;&nbsp;output: <span class="str">'static'</span>,</code></div>
+                <div class="ln"><span class="no">05</span><code>&nbsp;&nbsp;site: <span class="str">'tblog'</span>,</code></div>
+                <div class="ln"><span class="no">06</span><code>{ '}' })</code></div>
+              </div>
+            )}
+            {project.cover === 'quote' && (
+              <div class="mock-quote">
+                <p>“Stay curious.<br />Ship things.”</p>
+                <span>DAILY / 001</span>
+              </div>
+            )}
+          </div>
+
+          <div class="project-card-body">
+            <div>
+              <span class="sub">{project.subtitle}</span>
+              <h4>{project.title}</h4>
+            </div>
+            <p>{project.description}</p>
+            <div class="project-card-foot">
+              <div class="stack-inline">
+                {project.stack.map((item) => <span>{item}</span>)}
+              </div>
+              <a class="arrow" href={project.links.repo} target="_blank" rel="noopener noreferrer" aria-label={`打开 ${project.title} 仓库`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="work-foot" data-reveal>
+      <span class="mono">ALSO ON GITHUB — TNote / MydirAdmin / Tzy-Box / school-engine</span>
+      <a class="notes-more" href={site.links.github} target="_blank" rel="noopener noreferrer">
+        全部仓库
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

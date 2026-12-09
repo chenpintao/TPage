@@ -1,0 +1,4 @@
+---
+import { marqueeWords } from '../data/site';
+---
+<div class="marquee" aria-hidden="true"><div class="marquee-track">{[0, 1].map(() => <div class="marquee-group">{marqueeWords.map(word => <span class="marquee-item">{word}</span>)}</div>)}</div></div>
