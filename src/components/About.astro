@@ -1,5 +1,8 @@
 ---
 import { site } from '../data/site';
+
+const quoteLines = site.quote.text.match(/[^。！？]+[。！？]?/g)?.filter((line) => line.trim().length > 0) ?? [site.quote.text];
+const toolkitItems = [...new Set(site.stack.flatMap((group) => group.items))];
 ---
 
 <section class="section" id="about" aria-labelledby="about-title">
@@ -37,14 +40,27 @@ import { site } from '../data/site';
         </div>
       </article>}
 
+      {toolkitItems.length > 0 && <article class="card card-toolkit" data-reveal data-delay="140" data-spotlight>
+        <div class="card-label"><span>TOOLKIT</span><span class="num">04</span></div>
+        <div class="tags">
+          {toolkitItems.map((item) => <span class="tag">{item}</span>)}
+        </div>
+      </article>}
+
       <article class="card card-quote" data-reveal data-delay="80" data-spotlight>
-        <div class="card-label"><span>{site.labels.quote}</span><span class="num">04</span></div>
-        <blockquote class="quote-text">{site.quote.text}</blockquote>
+        <div class="card-label"><span>{site.labels.quote}</span><span class="num">05</span></div>
+        <div class="quote-frame">
+          <span class="quote-rail left" aria-hidden="true"></span>
+          <span class="quote-rail right" aria-hidden="true"></span>
+          <blockquote class="quote-text">
+            {quoteLines.map((line, i) => <span class="quote-line" style={`--i:${i}`}>{line}</span>)}
+          </blockquote>
+        </div>
         <cite class="quote-author">—— {site.quote.author}</cite>
       </article>
 
       {site.stats.length > 0 && <article class="card card-stats" data-reveal data-delay="140" data-spotlight>
-        <div class="card-label"><span>{site.labels.stats}</span><span class="num">05</span></div>
+        <div class="card-label"><span>{site.labels.stats}</span><span class="num">06</span></div>
         <div class="stats-row">
           {site.stats.map((stat) => (
             <div class="stat">

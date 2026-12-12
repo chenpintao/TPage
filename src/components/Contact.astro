@@ -11,10 +11,13 @@ import { site } from '../data/site';
       </div>
       <h2 class="contact-title" id="contact-title">{site.labels.contactTitle}</h2>
       <div class="contact-items">
-        {site.contacts.map((item) => <div class="contact-item">
+        {site.contacts.map((item, index) => <div class="contact-item" data-reveal data-delay={String(index * 70)}>
           <span class="contact-item-label">{item.label}</span>
           {item.href ? <a class="contact-item-value" href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined}>{item.value} <span aria-hidden="true">↗</span></a> : <span class="contact-item-value">{item.value}</span>}
-          {item.copy && <button class="copy-button" type="button" data-copy={item.copy} data-copy-label={item.label} aria-label={`复制 ${item.label}`}>{site.labels.copy}</button>}
+          {item.copy && <button class="copy-button" type="button" data-copy={item.copy} data-copy-label={item.label} aria-label={`复制 ${item.label}`}>
+            <svg class="copy-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span class="copy-label">{site.labels.copy}</span>
+          </button>}
         </div>)}
       </div>
     </div>
