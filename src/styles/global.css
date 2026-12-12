@@ -1219,7 +1219,7 @@ ol {
 }
 
 .marquee-item::after {
-  content: '◇;
+  content: '◇';
   color: var(--accent);
   opacity: 0.6;
   font-size: 9px;
@@ -2468,7 +2468,7 @@ ol {
 }
 
 .repo-list li::before {
-  content: '→;
+  content: '→';
   color: var(--faint);
   font-size: 9px;
 }
